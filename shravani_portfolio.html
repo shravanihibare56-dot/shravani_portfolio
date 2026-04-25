@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shravani Hibare | Data Analyst Portfolio</title>
+<meta name="description" content="Shravani Satish Hibare – Data Analyst & Electronics Engineer. Python, SQL, Tableau, Machine Learning. PACE workflow projects: Heart Disease Analysis, National Park Trends, Sentiment Analysis."/>
+<meta name="keywords" content="Data Analyst, Python, SQL, Tableau, Machine Learning, PACE workflow, Heart Disease Analysis, National Park, Sentiment Analysis, Electronics Engineer, Shravani Hibare"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#060d1f;
+  --navy2:#0d1a35;
+  --navy3:#152040;
+  --blue:#2d8cf0;
+  --blue2:#5ba8ff;
+  --green:#4caf7d;
+  --green2:#7dd4a8;
+  --coral:#e8684a;
+  --amber:#f0a500;
+  --purple:#8b7cf8;
+  --white:#f0f4ff;
+  --white2:#c8d4f0;
+  --muted:#6a7a99;
+  --card:#0f1e3d;
+  --card2:#112240;
+  --border:rgba(45,140,240,0.15);
+  --border2:rgba(45,140,240,0.3);
+  --glow:rgba(45,140,240,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Mono',monospace;
+  background:var(--navy);
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CUSTOM CURSOR ── */
+#cursor{position:fixed;width:10px;height:10px;background:var(--blue);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s;mix-blend-mode:screen}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(45,140,240,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.15s ease;mix-blend-mode:screen}
+
+/* ── NOISE OVERLAY ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.4;pointer-events:none;z-index:1;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 48px;
+  background:rgba(6,13,31,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:18px;
+  color:var(--white);letter-spacing:-0.5px;
+}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--blue2)}
+.nav-cta{
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  padding:8px 20px;border:1px solid var(--blue);
+  color:var(--blue2);background:transparent;
+  border-radius:4px;text-decoration:none;
+  transition:all 0.2s;cursor:none;
+}
+.nav-cta:hover{background:rgba(45,140,240,0.1)}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:120px 48px 80px;
+  position:relative;overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(45,140,240,0.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(45,140,240,0.05) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 50%,black,transparent);
+}
+.hero-orb{
+  position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;
+}
+.orb1{width:500px;height:500px;background:rgba(45,140,240,0.08);top:-100px;right:-100px}
+.orb2{width:300px;height:300px;background:rgba(76,175,125,0.06);bottom:0;left:10%}
+.hero-content{position:relative;z-index:2;max-width:900px}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--green);margin-bottom:24px;
+}
+.hero-tag::before{content:'';width:24px;height:1px;background:var(--green)}
+.hero-name{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(48px,8vw,88px);
+  line-height:0.95;letter-spacing:-3px;
+  color:var(--white);margin-bottom:16px;
+}
+.hero-name .line2{color:transparent;-webkit-text-stroke:1px rgba(240,244,255,0.3)}
+.hero-role{
+  font-family:'Fraunces',serif;font-size:clamp(18px,3vw,26px);
+  font-weight:300;font-style:italic;color:var(--blue2);
+  margin-bottom:28px;
+}
+.hero-desc{
+  font-size:13px;line-height:1.9;color:var(--white2);
+  max-width:540px;margin-bottom:40px;font-weight:300;
+}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+.badge{
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  padding:5px 12px;border-radius:3px;font-weight:500;
+}
+.badge-blue{background:rgba(45,140,240,0.12);color:var(--blue2);border:1px solid rgba(45,140,240,0.25)}
+.badge-green{background:rgba(76,175,125,0.12);color:var(--green2);border:1px solid rgba(76,175,125,0.25)}
+.badge-coral{background:rgba(232,104,74,0.12);color:#f09070;border:1px solid rgba(232,104,74,0.25)}
+.badge-purple{background:rgba(139,124,248,0.12);color:#b0a4ff;border:1px solid rgba(139,124,248,0.25)}
+.badge-amber{background:rgba(240,165,0,0.12);color:#f5c842;border:1px solid rgba(240,165,0,0.25)}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{
+  padding:14px 32px;background:var(--blue);color:#fff;
+  border:none;border-radius:4px;font-family:'DM Mono',monospace;
+  font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+  cursor:none;text-decoration:none;display:inline-block;
+  transition:all 0.2s;
+}
+.btn-primary:hover{background:#1a7de0;transform:translateY(-1px)}
+.btn-ghost{
+  padding:14px 32px;background:transparent;color:var(--white2);
+  border:1px solid var(--border2);border-radius:4px;
+  font-family:'DM Mono',monospace;font-size:12px;letter-spacing:1.5px;
+  text-transform:uppercase;cursor:none;text-decoration:none;
+  display:inline-block;transition:all 0.2s;
+}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue2)}
+.hero-stats{
+  position:absolute;right:48px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:32px;z-index:2;
+}
+.stat{text-align:right}
+.stat-num{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:36px;
+  color:var(--white);line-height:1;
+}
+.stat-num span{color:var(--blue)}
+.stat-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+/* ── SECTIONS ── */
+section{padding:100px 48px;position:relative}
+.sec-label{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--blue);display:flex;align-items:center;gap:12px;margin-bottom:12px;
+}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border2);max-width:60px}
+.sec-title{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:clamp(32px,5vw,52px);letter-spacing:-2px;
+  color:var(--white);margin-bottom:8px;line-height:1;
+}
+.sec-sub{font-size:13px;color:var(--muted);margin-bottom:56px;font-weight:300;max-width:500px;line-height:1.7}
+
+/* ── ABOUT ── */
+#about{background:var(--navy2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about-text p{font-size:13px;line-height:2;color:var(--white2);margin-bottom:16px;font-weight:300}
+.about-text strong{color:var(--blue2);font-weight:500}
+.about-info{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.info-row{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;background:var(--card);
+  border:1px solid var(--border);border-radius:6px;
+  font-size:11px;
+}
+.info-icon{color:var(--blue);font-size:14px;width:20px;text-align:center}
+.info-label{color:var(--muted);min-width:70px}
+.info-val{color:var(--white2);flex:1}
+.about-right{}
+.skill-section{margin-bottom:32px}
+.skill-section-title{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:16px;
+}
+.skill-item{margin-bottom:14px}
+.skill-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.skill-name{font-size:11px;color:var(--white2);letter-spacing:0.5px}
+.skill-pct{font-size:10px;color:var(--blue2);font-weight:500}
+.skill-track{height:3px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden}
+.skill-fill{height:100%;border-radius:2px;transition:width 1.2s cubic-bezier(0.16,1,0.3,1);width:0}
+
+/* ── EXPERIENCE ── */
+#experience{}
+.timeline{position:relative;max-width:800px}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:1px;background:linear-gradient(to bottom,transparent,var(--border2),transparent);
+}
+.tl-item{
+  padding-left:36px;margin-bottom:48px;position:relative;
+  opacity:0;transform:translateX(-20px);
+  transition:all 0.6s ease;
+}
+.tl-item.visible{opacity:1;transform:translateX(0)}
+.tl-dot{
+  position:absolute;left:-5px;top:6px;
+  width:11px;height:11px;border-radius:50%;
+  background:var(--blue);border:2px solid var(--navy);
+  box-shadow:0 0 12px rgba(45,140,240,0.5);
+}
+.tl-date{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--blue);margin-bottom:8px;
+}
+.tl-company{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:20px;
+  color:var(--white);margin-bottom:4px;
+}
+.tl-role{font-size:12px;color:var(--green2);letter-spacing:1px;margin-bottom:16px}
+.tl-bullets{list-style:none}
+.tl-bullets li{
+  font-size:12px;color:var(--white2);line-height:1.8;
+  padding-left:16px;position:relative;font-weight:300;margin-bottom:4px;
+}
+.tl-bullets li::before{
+  content:'▸';position:absolute;left:0;color:var(--blue);font-size:10px;top:3px;
+}
+.tl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tl-tag{
+  font-size:9px;letter-spacing:1.5px;text-transform:uppercase;
+  padding:3px 10px;background:rgba(45,140,240,0.08);
+  border:1px solid var(--border);color:var(--blue2);border-radius:3px;
+}
+
+/* ── PROJECTS ── */
+#projects{background:var(--navy2)}
+.proj-filter{display:flex;gap:8px;margin-bottom:40px;flex-wrap:wrap}
+.filter-btn{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  padding:7px 18px;background:transparent;
+  border:1px solid var(--border);color:var(--muted);
+  border-radius:3px;cursor:none;transition:all 0.2s;font-family:'DM Mono',monospace;
+}
+.filter-btn.active,.filter-btn:hover{
+  border-color:var(--blue);color:var(--blue2);
+  background:rgba(45,140,240,0.08);
+}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.proj-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;
+  transition:all 0.3s ease;position:relative;cursor:none;
+}
+.proj-card:hover{
+  border-color:var(--border2);
+  transform:translateY(-4px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.4),0 0 30px rgba(45,140,240,0.08);
+}
+.proj-card-top{padding:24px 24px 0}
+.proj-type{
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:8px;
+}
+.proj-type-dot{width:5px;height:5px;border-radius:50%}
+.proj-name{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:18px;
+  color:var(--white);margin-bottom:10px;line-height:1.2;
+}
+.proj-desc{font-size:11.5px;color:var(--muted);line-height:1.8;font-weight:300;margin-bottom:16px}
+.pace-strip{
+  display:flex;border-top:1px solid var(--border);
+}
+.pace-col{
+  flex:1;padding:12px 8px;text-align:center;
+  border-right:1px solid var(--border);transition:background 0.2s;
+}
+.pace-col:last-child{border-right:none}
+.pace-col:hover{background:rgba(45,140,240,0.05)}
+.pace-letter{font-size:14px;font-weight:700;margin-bottom:3px}
+.pace-text{font-size:8px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.proj-footer{
+  padding:14px 24px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.proj-stack{display:flex;gap:6px;flex-wrap:wrap}
+.proj-tech{
+  font-size:9px;padding:2px 8px;background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);color:var(--muted);border-radius:3px;
+}
+.proj-link{
+  font-size:10px;color:var(--blue2);text-decoration:none;
+  letter-spacing:1px;display:flex;align-items:center;gap:4px;
+  transition:gap 0.2s;
+}
+.proj-link:hover{gap:8px}
+
+/* ── PACE SECTION ── */
+#pace{background:var(--navy)}
+.pace-visual{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border:1px solid var(--border);border-radius:12px;overflow:hidden;
+  margin-bottom:60px;
+}
+.pace-block{
+  padding:32px 24px;border-right:1px solid var(--border);
+  position:relative;overflow:hidden;cursor:none;
+  transition:background 0.3s;
+}
+.pace-block:last-child{border-right:none}
+.pace-block:hover{background:rgba(45,140,240,0.04)}
+.pace-block-letter{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:64px;
+  line-height:1;margin-bottom:12px;opacity:0.15;
+  transition:opacity 0.3s;
+}
+.pace-block:hover .pace-block-letter{opacity:0.4}
+.pace-block-title{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:15px;
+  color:var(--white);margin-bottom:8px;
+}
+.pace-block-desc{font-size:11px;color:var(--muted);line-height:1.7;font-weight:300}
+
+/* ── EDUCATION ── */
+#education{background:var(--navy2)}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.edu-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:28px;
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.edu-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+}
+.edu-card.primary::before{background:linear-gradient(90deg,var(--blue),var(--purple))}
+.edu-card.secondary::before{background:linear-gradient(90deg,var(--green),var(--blue))}
+.edu-card.tertiary::before{background:linear-gradient(90deg,var(--coral),var(--amber))}
+.edu-card:hover{transform:translateY(-3px);border-color:var(--border2)}
+.edu-year{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:10px;
+}
+.edu-inst{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:16px;
+  color:var(--white);margin-bottom:6px;line-height:1.3;
+}
+.edu-deg{font-size:12px;color:var(--white2);margin-bottom:12px;font-weight:300}
+.edu-score{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:500;
+}
+
+/* ── CERTIFICATIONS ── */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:40px}
+.cert-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:20px;
+  display:flex;gap:16px;align-items:flex-start;
+  transition:all 0.3s;
+}
+.cert-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.cert-icon{
+  width:36px;height:36px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.cert-title{font-size:12px;font-weight:500;color:var(--white);margin-bottom:4px}
+.cert-sub{font-size:10px;color:var(--muted);line-height:1.5}
+
+/* ── ACHIEVEMENTS ── */
+#achievements{}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.ach-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:28px;
+  transition:all 0.3s;
+}
+.ach-card:hover{border-color:var(--amber);transform:translateY(-3px)}
+.ach-icon{font-size:32px;margin-bottom:12px}
+.ach-title{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:var(--white);margin-bottom:6px}
+.ach-sub{font-size:11px;color:var(--muted);line-height:1.6}
+
+/* ── CONTACT ── */
+#contact{background:var(--navy2);text-align:center}
+.contact-inner{max-width:600px;margin:0 auto}
+.contact-title{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(36px,6vw,64px);letter-spacing:-2px;
+  color:var(--white);margin-bottom:16px;line-height:1;
+}
+.contact-sub{font-size:13px;color:var(--muted);margin-bottom:48px;line-height:1.8;font-weight:300}
+.contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-bottom:40px}
+.contact-link{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 24px;background:var(--card);
+  border:1px solid var(--border);border-radius:8px;
+  color:var(--white2);text-decoration:none;font-size:12px;
+  transition:all 0.2s;cursor:none;
+}
+.contact-link:hover{border-color:var(--blue);color:var(--blue2);transform:translateY(-2px)}
+.contact-link-icon{font-size:16px}
+
+/* ── FOOTER ── */
+footer{
+  padding:24px 48px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;color:var(--muted);
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── PROGRESS BAR ── */
+#progress{
+  position:fixed;top:0;left:0;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  z-index:200;transition:width 0.1s;
+}
+
+/* ── BACK TO TOP ── */
+#back-top{
+  position:fixed;bottom:32px;right:32px;
+  width:44px;height:44px;background:var(--card);
+  border:1px solid var(--border);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  cursor:none;z-index:50;transition:all 0.3s;
+  opacity:0;pointer-events:none;color:var(--blue2);font-size:18px;
+  text-decoration:none;
+}
+#back-top.show{opacity:1;pointer-events:auto}
+#back-top:hover{border-color:var(--blue);background:rgba(45,140,240,0.1)}
+
+@media(max-width:768px){
+  nav{padding:16px 24px}
+  .nav-links{display:none}
+  section{padding:70px 24px}
+  #hero{padding:100px 24px 60px}
+  .hero-stats{display:none}
+  .about-grid,.pace-visual{grid-template-columns:1fr}
+  .pace-block{border-right:none;border-bottom:1px solid var(--border)}
+  footer{flex-direction:column;gap:8px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SH<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:shravanihibare.nbnscoe.entc@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1 class="hero-name">
+      Shravani<br>
+      <span class="line2">Hibare</span>
+    </h1>
+    <div class="hero-role">Data Analyst &amp; Electronics Engineer</div>
+    <p class="hero-desc">
+      Electronics &amp; Telecom graduate (CGPA 8.86/10) who turns raw data into decisions.
+      End-to-end PACE workflow execution across healthcare, environmental, and NLP domains.
+      Python · SQL · Tableau · Machine Learning.
+    </p>
+    <div class="hero-badges">
+      <span class="badge badge-blue">Python</span>
+      <span class="badge badge-blue">SQL</span>
+      <span class="badge badge-green">Tableau</span>
+      <span class="badge badge-purple">Machine Learning</span>
+      <span class="badge badge-coral">Excel</span>
+      <span class="badge badge-amber">PACE Workflow</span>
+      <span class="badge badge-blue">Scikit-learn</span>
+      <span class="badge badge-green">XGBoost</span>
+      <span class="badge badge-purple">NLP</span>
+      <span class="badge badge-coral">CMM / QA</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-ghost">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">4<span>+</span></div>
+      <div class="stat-lbl">Data Projects</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">8<span>.</span>86</div>
+      <div class="stat-lbl">CGPA / 10</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2<span>+</span></div>
+      <div class="stat-lbl">Internships</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">88<span>%</span></div>
+      <div class="stat-lbl">12th Score</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label">01 / About</div>
+  <h2 class="sec-title">Who I Am</h2>
+  <p class="sec-sub">Engineer by training, analyst by passion — bridging hardware precision with data-driven insight.</p>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm <strong>Shravani Satish Hibare</strong>, a final-year Electronics &amp; Telecommunication Engineering student at NBN Sinhgad College of Engineering, Solapur — graduating 2025 with a CGPA of <strong>8.86/10</strong>.</p>
+      <p>My journey is unusual: I started with <strong>hardware systems</strong> — Coordinate Measuring Machines, Arduino, embedded systems — and discovered a deep passion for <strong>data storytelling</strong>. That dual lens makes me rare: I understand both the precision of data collection and the art of communicating insights.</p>
+      <p>I apply the <strong>PACE workflow</strong> (Plan → Analyze → Construct → Execute) to every project, ensuring structured, reproducible, and stakeholder-ready analysis. From predicting national park attendance with XGBoost to visualizing heart disease risk in Tableau — I love complex problems and clean solutions.</p>
+      <div class="about-info">
+        <div class="info-row"><span class="info-icon">◉</span><span class="info-label">Location</span><span class="info-val">Solapur, Maharashtra, India</span></div>
+        <div class="info-row"><span class="info-icon">◉</span><span class="info-label">DOB</span><span class="info-val">05 May 2004</span></div>
+        <div class="info-row"><span class="info-icon">◉</span><span class="info-label">Languages</span><span class="info-val">English · Hindi · Marathi</span></div>
+        <div class="info-row"><span class="info-icon">◉</span><span class="info-label">Degree</span><span class="info-val">B.E. Electronics &amp; Telecom</span></div>
+        <div class="info-row"><span class="info-icon">◉</span><span class="info-label">Status</span><span class="info-val" style="color:var(--green2)">Open to opportunities</span></div>
+        <div class="info-row"><span class="info-icon">◉</span><span class="info-label">Interests</span><span class="info-val">Dancing · Drawing · Discovery</span></div>
+      </div>
+    </div>
+    <div class="about-right reveal" style="transition-delay:0.15s">
+      <div class="skill-section">
+        <div class="skill-section-title">Data & Analytics</div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-name">Python (Pandas, NumPy)</span><span class="skill-pct">90%</span></div><div class="skill-track"><div class="skill-fill" data-w="90" style="background:var(--blue)"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-name">Tableau</span><span class="skill-pct">87%</span></div><div class="skill-track"><div class="skill-fill" data-w="87" style="background:var(--blue)"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-name">Excel (Pivot, VLOOKUP)</span><span class="skill-pct">82%</span></div><div class="skill-track"><div class="skill-fill" data-w="82" style="background:var(--blue)"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-name">SQL</span><span class="skill-pct">76%</span></div><div class="skill-track"><div class="skill-fill" data-w="76" style="background:var(--blue)"></div></div></div>
+      </div>
+      <div class="skill-section">
+        <div class="skill-section-title">Machine Learning</div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-name">Scikit-learn / XGBoost</span><span class="skill-pct">72%</span></div><div class="skill-track"><div class="skill-fill" data-w="72" style="background:var(--green)"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-name">Random Forest</span><span class="skill-pct">70%</span></div><div class="skill-track"><div class="skill-fill" data-w="70" style="background:var(--green)"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-name">NLP / Sentiment Analysis</span><span class="skill-pct">65%</span></div><div class="skill-track"><div class="skill-fill" data-w="65" style="background:var(--green)"></div></div></div>
+      </div>
+      <div class="skill-section">
+        <div class="skill-section-title">Engineering & Tools</div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-name">CMM / Contour Machines</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-fill" data-w="85" style="background:var(--coral)"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-name">C / C++ / Arduino</span><span class="skill-pct">68%</span></div><div class="skill-track"><div class="skill-fill" data-w="68" style="background:var(--coral)"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-name">Web Design (HTML/CSS)</span><span class="skill-pct">60%</span></div><div class="skill-track"><div class="skill-fill" data-w="60" style="background:var(--coral)"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACE -->
+<section id="pace">
+  <div class="sec-label">02 / Methodology</div>
+  <h2 class="sec-title">The PACE Framework</h2>
+  <p class="sec-sub">Every project I build follows this structured workflow — ensuring reproducibility, clarity, and stakeholder impact.</p>
+  <div class="pace-visual reveal">
+    <div class="pace-block">
+      <div class="pace-block-letter" style="color:var(--blue)">P</div>
+      <div class="pace-block-title">Plan</div>
+      <div class="pace-block-desc">Define the business problem, scope the data requirements, identify stakeholders, and set measurable KPIs before writing a single line of code.</div>
+    </div>
+    <div class="pace-block">
+      <div class="pace-block-letter" style="color:var(--green)">A</div>
+      <div class="pace-block-title">Analyze</div>
+      <div class="pace-block-desc">Perform EDA, clean and transform data, uncover correlations and patterns, apply statistical methods to validate hypotheses.</div>
+    </div>
+    <div class="pace-block">
+      <div class="pace-block-letter" style="color:var(--purple)">C</div>
+      <div class="pace-block-title">Construct</div>
+      <div class="pace-block-desc">Build models, dashboards, or visualizations. Iterate on ML architectures, evaluate performance metrics, and refine until results are actionable.</div>
+    </div>
+    <div class="pace-block">
+      <div class="pace-block-letter" style="color:var(--coral)">E</div>
+      <div class="pace-block-title">Execute</div>
+      <div class="pace-block-desc">Deliver insights to stakeholders, present recommendations, document findings, and enable data-driven decision making at scale.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label">03 / Experience</div>
+  <h2 class="sec-title">Where I've Worked</h2>
+  <p class="sec-sub">From precision engineering to data science — each role sharpened a different analytical muscle.</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--green);box-shadow:0 0 12px rgba(76,175,125,0.5)"></div>
+      <div class="tl-date">Feb 2025 – Present</div>
+      <div class="tl-company">Unique Measurement Services</div>
+      <div class="tl-role">Quality Engineer — CMM & Contour Specialist</div>
+      <ul class="tl-bullets">
+        <li>Operate Coordinate Measuring Machines (CMM) to collect high-precision 3D dimensional data points across aerospace, electronics, and automotive manufacturing contexts.</li>
+        <li>Apply data-point cloud analysis for geometric feature validation (roundness, flatness, perpendicularity) ensuring parts meet GD&T design specifications.</li>
+        <li>Conduct contour analysis for defect detection, building strong data collection and quality assurance instincts directly transferable to analytics roles.</li>
+        <li>Work with automated DCC programs and scripted CMM routines — reinforcing systematic, structured data gathering methodology.</li>
+      </ul>
+      <div class="tl-tags">
+        <span class="tl-tag">CMM</span>
+        <span class="tl-tag">GD&T</span>
+        <span class="tl-tag">Quality Control</span>
+        <span class="tl-tag">Data Collection</span>
+        <span class="tl-tag">Contour Analysis</span>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Feb 2025 – Mar 2025</div>
+      <div class="tl-company">Unique Measurement Services</div>
+      <div class="tl-role">Quality Engineer Intern</div>
+      <ul class="tl-bullets">
+        <li>Completed structured internship in CMM operations, learning to interpret point-cloud data and map measurements to engineering drawings.</li>
+        <li>Assisted senior engineers in validating component geometry for precision manufacturing clients.</li>
+      </ul>
+      <div class="tl-tags">
+        <span class="tl-tag">CMM</span>
+        <span class="tl-tag">Contour Machine</span>
+        <span class="tl-tag">Precision Engineering</span>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--purple);box-shadow:0 0 12px rgba(139,124,248,0.5)"></div>
+      <div class="tl-date">Nov 2023 – Jan 2024</div>
+      <div class="tl-company">InternElite</div>
+      <div class="tl-role">Data Science Intern</div>
+      <ul class="tl-bullets">
+        <li>Studied foundational Data Science concepts: EDA, data preprocessing, statistical analysis, and Python-based analytical workflows.</li>
+        <li>Applied learnings to structured datasets through guided projects, developing hands-on proficiency with Pandas and NumPy.</li>
+        <li>Foundation for subsequent independent analytics projects using PACE methodology.</li>
+      </ul>
+      <div class="tl-tags">
+        <span class="tl-tag">Python</span>
+        <span class="tl-tag">EDA</span>
+        <span class="tl-tag">Data Science</span>
+        <span class="tl-tag">Pandas</span>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--amber);box-shadow:0 0 12px rgba(240,165,0,0.4)"></div>
+      <div class="tl-date">Mar 2023 – Jun 2023</div>
+      <div class="tl-company">PreGrad</div>
+      <div class="tl-role">Cyber Security Intern</div>
+      <ul class="tl-bullets">
+        <li>Explored foundational concepts in cyber security, network protection, and digital threat landscape awareness.</li>
+        <li>Broadened engineering scope beyond hardware into digital systems and information security.</li>
+      </ul>
+      <div class="tl-tags">
+        <span class="tl-tag">Cyber Security</span>
+        <span class="tl-tag">Networking</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-label">04 / Projects</div>
+  <h2 class="sec-title">Work I'm Proud Of</h2>
+  <p class="sec-sub">Four data projects, each built end-to-end with the PACE workflow. Click a filter to sort by type.</p>
+  <div class="proj-filter">
+    <button class="filter-btn active" onclick="filterProj('all',this)">All Projects</button>
+    <button class="filter-btn" onclick="filterProj('analytics',this)">Data Analytics</button>
+    <button class="filter-btn" onclick="filterProj('ml',this)">Machine Learning</button>
+    <button class="filter-btn" onclick="filterProj('nlp',this)">NLP</button>
+    <button class="filter-btn" onclick="filterProj('engineering',this)">Engineering</button>
+  </div>
+  <div class="projects-grid" id="proj-grid">
+
+    <!-- Heart Disease -->
+    <div class="proj-card" data-cat="analytics">
+      <div class="proj-card-top">
+        <div class="proj-type"><span class="proj-type-dot" style="background:var(--blue)"></span>Healthcare Analytics · Tableau</div>
+        <div class="proj-name">Heart Disease Risk Analysis</div>
+        <div class="proj-desc">Comprehensive analysis of patient health metrics to identify key heart disease risk indicators — cholesterol, BMI, age, and demographics — visualized in an interactive Tableau dashboard.</div>
+      </div>
+      <div class="pace-strip">
+        <div class="pace-col"><div class="pace-letter" style="color:var(--blue)">P</div><div class="pace-text">Defined risk KPIs & patient scope</div></div>
+        <div class="pace-col"><div class="pace-letter" style="color:var(--green)">A</div><div class="pace-text">EDA via Pivot Tables</div></div>
+        <div class="pace-col"><div class="pace-letter" style="color:var(--purple)">C</div><div class="pace-text">Tableau dashboard built</div></div>
+        <div class="pace-col"><div class="pace-letter" style="color:var(--coral)">E</div><div class="pace-text">Clinical insights delivered</div></div>
+      </div>
+      <div class="proj-footer">
+        <div class="proj-stack">
+          <span class="proj-tech">Tableau</span>
+          <span class="proj-tech">Excel</span>
+          <span class="proj-tech">EDA</span>
+          <span class="proj-tech">PACE</span>
+        </div>
+        <a href="https://public.tableau.com/authoring/HeartAnalysisProject/Dashboard1#1" target="_blank" class="proj-link">Dashboard ↗</a>
+      </div>
+    </div>
+
+    <!-- National Park Trends -->
+    <div class="proj-card" data-cat="analytics">
+      <div class="proj-card-top">
+        <div class="proj-type"><span class="proj-type-dot" style="background:var(--green)"></span>Environmental Analytics · Visualization</div>
+        <div class="proj-name">National Park Visitation Trends</div>
+        <div class="proj-desc">Analyzed historical US National Parks visitation data to identify seasonal trends, park popularity metrics, and correlations between environmental factors and visitor volume.</div>
+      </div>
+      <div class="pace-strip">
+        <div class="pace-col"><div class="pace-letter" style="color:var(--blue)">P</div><div class="pace-text">Scoped seasonal questions</div></div>
+        <div class="pace-col"><div class="pace-letter" style="color:var(--green)">A</div><div class="pace-text">Temp vs visitor correlation</div></div>
+        <div class="pace-col"><div class="pace-letter" style="color:var(--purple)">C</div><div class="pace-text">Tableau peak-travel viz</div></div>
+        <div class="pace-col"><div class="pace-letter" style="color:var(--coral)">E</div><div class="pace-text">Staffing recommendations</div></div>
+      </div>
+      <div class="proj-footer">
+        <div class="proj-stack">
+          <span class="proj-tech">Tableau</span>
+          <span class="proj-tech">Excel</span>
+          <span class="proj-tech">Stats</span>
+          <span class="proj-tech">PACE</span>
+        </div>
+        <span class="proj-link" style="color:var(--muted)">Solo Project</span>
+      </div>
+    </div>
+
+    <!-- ML Prediction -->
+    <div class="proj-card" data-cat="ml">
+      <div class="proj-card-top">
+        <div class="proj-type"><span class="proj-type-dot" style="background:var(--purple)"></span>Machine Learning · Predictive Modeling</div>
+        <div class="proj-name">Park Visitation ML Prediction</div>
+        <div class="proj-desc">Predictive model forecasting future US National Park attendance using Random Forest and XGBoost — capturing non-linear relationships between environmental and historical data, validated with RMSE & MAE.</div>
+      </div>
+      <div class="pace-strip">
+        <div class="pace-col"><div class="pace-letter" style="color:var(--blue)">P</div><div class="pace-text">Problem & features scoped</div></div>
+        <div class="pace-col"><div class="pace-letter" style="color:var(--green)">A</div><div class="pace-text">Feature engineering</div></div>
+        <div class="pace-col"><div class="pace-letter" style="color:var(--purple)">C</div><div class="pace-text">RF + XGBoost trained</div></div>
+        <div class="pace-col"><div class="pace-letter" style="color:var(--coral)">E</div><div class="pace-text">RMSE/MAE validated</div></div>
+      </div>
+      <div class="proj-footer">
+        <div class="proj-stack">
+          <span class="proj-tech">Python</span>
+          <span class="proj-tech">Scikit-learn</span>
+          <span class="proj-tech">XGBoost</span>
+          <span class="proj-tech">SQL</span>
+        </div>
+        <a href="https://github.com/shravanihibare56-dot/My-First-Data-Project/blob/main/README.md" target="_blank" class="proj-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <!-- Sentiment -->
+    <div class="proj-card" data-cat="nlp">
+      <div class="proj-card-top">
+        <div class="proj-type"><span class="proj-type-dot" style="background:var(--coral)"></span>NLP · Sentiment Analysis</div>
+        <div class="proj-name">Social Media Sentiment Analysis</div>
+        <div class="proj-desc">Sentiment analysis pipeline on social media datasets classifying public opinion into positive, negative, and neutral — with a Tableau visual story showing brand perception trends over time.</div>
+      </div>
+      <div class="pace-strip">
+        <div class="pace-col"><div class="pace-letter" style="color:var(--blue)">P</div><div class="pace-text">Sentiment categories defined</div></div>
+        <div class="pace-col"><div class="pace-letter" style="color:var(--green)">A</div><div class="pace-text">Python NLP pipeline</div></div>
+        <div class="pace-col"><div class="pace-letter" style="color:var(--purple)">C</div><div class="pace-text">Tableau visual story</div></div>
+        <div class="pace-col"><div class="pace-letter" style="color:var(--coral)">E</div><div class="pace-text">Brand insights delivered</div></div>
+      </div>
+      <div class="proj-footer">
+        <div class="proj-stack">
+          <span class="proj-tech">Python</span>
+          <span class="proj-tech">NLP</span>
+          <span class="proj-tech">Tableau</span>
+          <span class="proj-tech">Excel</span>
+        </div>
+        <a href="https://public.tableau.com/authoring/MySentimentProject/Sheet1#1" target="_blank" class="proj-link">Dashboard ↗</a>
+      </div>
+    </div>
+
+    <!-- Fan Control -->
+    <div class="proj-card" data-cat="engineering">
+      <div class="proj-card-top">
+        <div class="proj-type"><span class="proj-type-dot" style="background:var(--amber)"></span>IoT · Accessibility Engineering</div>
+        <div class="proj-name">Fan Control Using Mobile App</div>
+        <div class="proj-desc">Designed an IoT-based fan speed controller operated via mobile app — built specifically for physically handicapped individuals who struggle to reach fan switches. Monitor and control fan from anywhere.</div>
+      </div>
+      <div class="proj-footer" style="border-top:1px solid var(--border);padding-top:14px;margin-top:16px">
+        <div class="proj-stack">
+          <span class="proj-tech">ESP8266</span>
+          <span class="proj-tech">Arduino</span>
+          <span class="proj-tech">Mobile App</span>
+          <span class="proj-tech">IoT</span>
+        </div>
+        <span class="proj-link" style="color:var(--muted)">Team: 2</span>
+      </div>
+    </div>
+
+    <!-- Smart Pen -->
+    <div class="proj-card" data-cat="engineering">
+      <div class="proj-card-top">
+        <div class="proj-type"><span class="proj-type-dot" style="background:var(--amber)"></span>Hardware Innovation · Smart Devices</div>
+        <div class="proj-name">Smart Pen with Measuring Assistant</div>
+        <div class="proj-desc">Innovative smart pen that measures the distance covered while writing — combining everyday writing with precision measurement. Tracks pen movement in real-time to calculate distance on paper.</div>
+      </div>
+      <div class="proj-footer" style="border-top:1px solid var(--border);padding-top:14px;margin-top:16px">
+        <div class="proj-stack">
+          <span class="proj-tech">Embedded C</span>
+          <span class="proj-tech">Sensors</span>
+          <span class="proj-tech">Hardware</span>
+        </div>
+        <span class="proj-link" style="color:var(--muted)">Team: 4</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-label">05 / Education</div>
+  <h2 class="sec-title">Academic Background</h2>
+  <p class="sec-sub">A strong engineering foundation complemented by data science certifications and self-driven learning.</p>
+  <div class="edu-grid reveal">
+    <div class="edu-card primary">
+      <div class="edu-year">2021 – 2025</div>
+      <div class="edu-inst">NBN Sinhgad College of Engineering, Solapur</div>
+      <div class="edu-deg">B.E. Electronics &amp; Telecommunication Engineering</div>
+      <div class="edu-score" style="color:var(--blue2)">◈ CGPA: 8.86 / 10</div>
+    </div>
+    <div class="edu-card secondary">
+      <div class="edu-year">2020</div>
+      <div class="edu-inst">Walchand College of Arts &amp; Science, Solapur</div>
+      <div class="edu-deg">12th — Science Stream (Pune Board)</div>
+      <div class="edu-score" style="color:var(--green2)">◈ 88 / 100</div>
+    </div>
+    <div class="edu-card tertiary">
+      <div class="edu-year">2018</div>
+      <div class="edu-inst">V.M. Mehta High School, Solapur</div>
+      <div class="edu-deg">10th (Pune Board)</div>
+      <div class="edu-score" style="color:var(--coral)">◈ 79 / 100</div>
+    </div>
+  </div>
+
+  <div style="margin-top:56px">
+    <div class="sec-label">Certifications &amp; Training</div>
+    <div class="certs-grid reveal">
+      <div class="cert-card">
+        <div class="cert-icon" style="background:rgba(45,140,240,0.12)">◈</div>
+        <div><div class="cert-title">Foundations of Data Science</div><div class="cert-sub">EDA · Statistical Analysis · Data Cleaning · Problem Formulation · Tool Proficiency · Data Storytelling</div></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon" style="background:rgba(76,175,125,0.12)">◈</div>
+        <div><div class="cert-title">Introduction to Data Analysis using Python</div><div class="cert-sub">Data Cleaning · Exploratory Analysis · Python Workflows · Problem Formulation</div></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon" style="background:rgba(240,165,0,0.12)">◈</div>
+        <div><div class="cert-title">AWS Cloud Computing Seminar</div><div class="cert-sub">Cloud architecture, storage buckets, multi-server concepts — hosted by AWS experts · July 2024</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="sec-label">06 / Achievements</div>
+  <h2 class="sec-title">Recognition</h2>
+  <p class="sec-sub">Competing and winning at national levels — from government hackathons to creative tech events.</p>
+  <div class="ach-grid reveal">
+    <div class="ach-card">
+      <div class="ach-icon">🏆</div>
+      <div class="ach-title">SIH Hackathon Finalist</div>
+      <div class="ach-sub">Smart India Hackathon — national-level competition held by the Ministry of Education, Government of India. Selected as a finalist among thousands of student teams across India.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🥇</div>
+      <div class="ach-title">Animation Video Winner</div>
+      <div class="ach-sub">Won the animation video competition at Kalpak 2023 — a national-level technical event. Demonstrated creative technical communication skills.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">📊</div>
+      <div class="ach-title">4 Independent Data Projects</div>
+      <div class="ach-sub">Independently executed four end-to-end analytics projects — Heart Disease, National Park Trends, ML Forecasting, and NLP Sentiment — each with live Tableau dashboards.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">⚙️</div>
+      <div class="ach-title">Accessibility Innovation</div>
+      <div class="ach-sub">Designed a mobile-app-controlled fan system for physically handicapped individuals — combining IoT engineering with human-centered design thinking.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <div class="sec-label" style="justify-content:center">07 / Contact</div>
+    <h2 class="contact-title">Let's Work Together</h2>
+    <p class="contact-sub">I'm actively seeking Data Analyst roles where I can apply PACE-driven analytics, build impactful dashboards, and grow as a data professional. Let's connect.</p>
+    <div class="contact-links">
+      <a href="mailto:shravanihibare.nbnscoe.entc@gmail.com" class="contact-link">
+        <span class="contact-link-icon">✉</span>shravanihibare.nbnscoe.entc@gmail.com
+      </a>
+      <a href="tel:+917666998373" class="contact-link">
+        <span class="contact-link-icon">◎</span>+91 7666998373
+      </a>
+      <a href="https://www.linkedin.com/in/shravani-hibare-60ba63279" target="_blank" class="contact-link">
+        <span class="contact-link-icon">◈</span>LinkedIn Profile
+      </a>
+      <a href="https://github.com/shravanihibare56-dot" target="_blank" class="contact-link">
+        <span class="contact-link-icon">◎</span>GitHub
+      </a>
+      <a href="https://hackathonpro.netlify.app/" target="_blank" class="contact-link">
+        <span class="contact-link-icon">◈</span>Portfolio Site
+      </a>
+      <a href="https://www.kaggle.com/code/shrahib4725/notebook4eba327aba/edit" target="_blank" class="contact-link">
+        <span class="contact-link-icon">◉</span>Kaggle Notebooks
+      </a>
+    </div>
+    <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap">
+      <a href="mailto:shravanihibare.nbnscoe.entc@gmail.com" class="btn-primary">Send Email</a>
+      <a href="https://www.linkedin.com/in/shravani-hibare-60ba63279" target="_blank" class="btn-ghost">Connect on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Shravani Satish Hibare · Data Analyst · Solapur, Maharashtra</div>
+  <div style="color:var(--blue);font-size:10px;letter-spacing:1px">AVAILABLE FOR OPPORTUNITIES</div>
+</footer>
+
+<a href="#hero" id="back-top">↑</a>
+
+<script>
+// Cursor
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 80);
+});
+document.querySelectorAll('a,button,.proj-card,.pace-block').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cur.style.transform = 'translate(-50%,-50%) scale(2.5)';
+    ring.style.transform = 'translate(-50%,-50%) scale(1.5)';
+    ring.style.borderColor = 'rgba(45,140,240,0.8)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cur.style.transform = 'translate(-50%,-50%) scale(1)';
+    ring.style.transform = 'translate(-50%,-50%) scale(1)';
+    ring.style.borderColor = 'rgba(45,140,240,0.5)';
+  });
+});
+
+// Progress bar
+const prog = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  prog.style.width = pct + '%';
+  // back to top
+  document.getElementById('back-top').classList.toggle('show', window.scrollY > 400);
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Animate skill bars
+      e.target.querySelectorAll('.skill-fill').forEach(b => {
+        b.style.width = b.dataset.w + '%';
+      });
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal,.tl-item').forEach(el => obs.observe(el));
+
+// Also trigger skill bars when about section enters view
+document.querySelectorAll('.skill-fill').forEach(b => {
+  const section = b.closest('section');
+  if(section) {
+    const sObs = new IntersectionObserver(entries => {
+      if(entries[0].isIntersecting) { b.style.width = b.dataset.w + '%'; }
+    }, {threshold:0.2});
+    sObs.observe(section);
+  }
+});
+
+// Project filter
+function filterProj(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.proj-card').forEach(card => {
+    if(cat === 'all' || card.dataset.cat === cat) {
+      card.style.display = '';
+      card.style.animation = 'none';
+      card.offsetHeight;
+      card.style.animation = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// Hero typing effect for role
+const roles = ['Data Analyst', 'Electronics Engineer', 'ML Practitioner', 'Tableau Developer', 'PACE Methodology Expert'];
+let ri = 0, ci = 0, del = false;
+const roleEl = document.querySelector('.hero-role');
+function typeRole() {
+  const cur2 = roles[ri];
+  if(!del) {
+    roleEl.textContent = cur2.slice(0,++ci);
+    if(ci === cur2.length) { del = true; setTimeout(typeRole, 1800); return; }
+  } else {
+    roleEl.textContent = cur2.slice(0,--ci);
+    if(ci === 0) { del = false; ri = (ri+1) % roles.length; }
+  }
+  setTimeout(typeRole, del ? 40 : 80);
+}
+typeRole();
+</script>
+</body>
+</html>
